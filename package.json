@@ -1,0 +1,92 @@
+{
+  "name": "windows-notes-app",
+  "version": "1.0.0",
+  "description": "A note-taking application with AI core, Google Drive integration and Vault management.",
+  "main": "dist/main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev:renderer": "react-scripts start",
+    "dev:electron": "wait-on http://localhost:3000 && electron .",
+    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "build:renderer": "react-scripts build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build": "npm run build:renderer && npm run build:main",
+    "start": "electron .",
+    "package": "electron-builder --win --x64"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svenfn4-ops/bf"
+  },
+  "keywords": [
+    "notes",
+    "electron",
+    "react",
+    "ai",
+    "google-drive",
+    "vault"
+  ],
+  "author": "You",
+  "license": "MIT",
+  "dependencies": {
+    "marked": "^5.1.2",
+    "node-fetch": "^2.6.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.14.1",
+    "react-scripts": "5.0.1",
+    "uuid": "^9.0.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^8.4.0"
+  },
+  "devDependencies": {
+    "@types/marked": "^5.0.2",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "concurrently": "^7.6.0",
+    "electron": "^25.0.0",
+    "electron-builder": "^24.6.0",
+    "eslint": "^8.0.0",
+    "prettier": "^2.8.0",
+    "typescript": "4.9.5",
+    "wait-on": "^7.0.0",
+    "@types/node": "^18.16.19"
+  },
+  "build": {
+    "appId": "com.example.windowsnotesapp",
+    "files": [
+      "dist/**/*",
+      "build/**/*",
+      "public/**/*",
+      "src/**/*"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.ico"
+    }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

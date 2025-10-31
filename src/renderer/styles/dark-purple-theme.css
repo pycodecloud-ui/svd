@@ -1,0 +1,43 @@
+:root{
+  --bg: #0f0b13;
+  --panel: #17101a;
+  --muted: #9b85a8;
+  --text: #e9e2f1;
+  --accent: #9b5cf6;
+  --accent-2: #6f3ef6;
+  --surface: #1b1220;
+  --border: rgba(255,255,255,0.06);
+}
+
+body {
+  background: linear-gradient(180deg, var(--bg), #120915);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+}
+
+/* layout */
+.app-container { display: flex; height: 100vh; }
+.sidebar { width: 280px; background: var(--panel); padding: 16px; border-right: 1px solid var(--border); box-sizing: border-box; }
+.main-content { flex: 1; padding: 16px; overflow: auto; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); }
+.settings { width: 360px; background: var(--panel); padding: 16px; border-left: 1px solid var(--border); }
+
+/* editor */
+.editor { display: flex; flex-direction: column; gap: 12px; }
+.editor-toolbar { display: flex; gap: 8px; align-items: center; }
+.editor-title { flex: 1; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.02); color: var(--text); border: 1px solid var(--border); }
+
+.button {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* sidebar */
+.sidebar h2 { margin-top: 0; color: var(--accent-3); }
+.note-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.note-item { padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); cursor: pointer; }

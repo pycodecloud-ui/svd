@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Windows Notes App - GUI Fallback</title>
+ <style>
+ :root{--bg:#08060a;--panel:#0f0b13;--text:#efeaf6;--muted:#a89ac0;--accent:#9b5cf6}
+ html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#08060a,#040204);color:var(--text)}
+ .app{display:flex;height:100vh}
+ .sidebar{width:260px;background:rgba(255,255,255,0.02);padding:16px;border-right:1px solid rgba(255,255,255,0.04)}
+ .main{flex:1;padding:20px}
+ .header{height:56px;display:flex;align-items:center;gap:12px}
+ .note{padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:8px}
+ button{background:var(--accent);color:#fff;border:none;padding:8px12px;border-radius:8px;cursor:pointer}
+ </style>
+</head>
+<body>
+ <div class="app">
+ <aside class="sidebar">
+ <div class="header"><strong>Notes</strong></div>
+ <div style="margin-top:12px">
+ <div class="note">Willkommen - GUI Fallback</div>
+ <div class="note">Notiz1</div>
+ <div class="note">Notiz2</div>
+ </div>
+ <div style="position:absolute;bottom:20px;padding:16px;width:200px">
+ <button id="new">Neue Notiz</button>
+ </div>
+ </aside>
+ <main class="main">
+ <h1>Hauptansicht</h1>
+ <p>Dies ist ein einfacher statischer Fallback, falls der gebaute Renderer nicht geladen werden kann.</p>
+ <div id="content"></div>
+ </main>
+ </div>
+ <script>
+ document.getElementById('new').addEventListener('click', ()=>{
+ const el = document.getElementById('content');
+ const p = document.createElement('p');
+ p.textContent = 'Neue Notiz erstellt zur Laufzeit (nur lokal).';
+ el.appendChild(p);
+ });
+ </script>
+</body>
+</html>

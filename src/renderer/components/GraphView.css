@@ -1,0 +1,12 @@
+/* minimal styles for graph view */
+:root {
+  --panel: #17101a;
+  --text: #e9e2f1;
+}
+
+.graph-container {
+  background: var(--panel);
+  color: var(--text);
+  height: 100%;
+  width: 100%;
+}
